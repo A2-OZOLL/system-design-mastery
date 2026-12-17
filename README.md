@@ -187,6 +187,7 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
   <a href="https://github.com/808kirai"><img src="assets/contributors/808kirai.svg" width="136" alt="Rooney James"></a>
   <a href="https://github.com/zxokam"><img src="assets/contributors/zxokam.svg" width="136" alt="Zaid Coder"></a>
   <a href="https://github.com/princsh"><img src="assets/contributors/princsh.svg" width="136" alt="princsh"></a>
+  <a href="https://github.com/Genius-mu"><img src="assets/contributors/Genius-mu.svg" width="136" alt="Mustopha Adegbite"></a>
 </p>
 
 If this repo helped a concept click, a star helps the next learner find it.
