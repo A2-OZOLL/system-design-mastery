@@ -50,6 +50,16 @@ class CacheKeyTest(unittest.TestCase):
         self.assertEqual(plain, mixed_case)
         self.assertEqual(plain, default_port)
 
+    def test_an_empty_path_is_the_same_as_slash(self) -> None:
+        # Regression for #92: RFC 3986 6.2.3 lists these four as the same URI.
+        keys = {normalized_key(url) for url in ("http://example.com", "http://example.com/",
+                                                "http://example.com:/", "http://example.com:80/")}
+        self.assertEqual(len(keys), 1)
+
+    def test_a_trailing_slash_on_a_longer_path_still_matters(self) -> None:
+        self.assertNotEqual(normalized_key("http://example.com/a"),
+                            normalized_key("http://example.com/a/"))
+
     def test_the_path_still_keeps_its_case(self) -> None:
         self.assertNotEqual(normalized_key("https://shop.example/A"),
                             normalized_key("https://shop.example/a"))
