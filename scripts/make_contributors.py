@@ -43,6 +43,11 @@ CONTRIBUTORS = [
     ("zxokam", 133028949, "Zaid Coder"),
     ("princsh", 370087052, "princsh"),
     ("Genius-mu", 164032296, "Mustopha Adegbite"),
+    ("limeefun", 132744350, "limeefun"),
+    ("webinstudio-plugins", 339512356, "Webin Studio"),
+    ("ImagineNotChetng", 82060804, "Luis A.Muniz Irizarry"),
+    ("laozhej", 104217479, "Asahi Arataki"),
+    ("Stephen-Agyemang", 218299657, "Stephen Agyemang"),
 ]
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "contributors"
