@@ -193,6 +193,7 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
   <a href="https://github.com/ImagineNotChetng"><img src="assets/contributors/ImagineNotChetng.svg" width="136" alt="Luis A.Muniz Irizarry"></a>
   <a href="https://github.com/laozhej"><img src="assets/contributors/laozhej.svg" width="136" alt="Asahi Arataki"></a>
   <a href="https://github.com/Stephen-Agyemang"><img src="assets/contributors/Stephen-Agyemang.svg" width="136" alt="Stephen Agyemang"></a>
+  <a href="https://github.com/inanitynoupcase"><img src="assets/contributors/inanitynoupcase.svg" width="136" alt="BlueDawn"></a>
 </p>
 
 If this repo helped a concept click, a star helps the next learner find it.
