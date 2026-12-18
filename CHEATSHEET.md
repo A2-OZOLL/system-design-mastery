@@ -23,6 +23,7 @@ Every chapter on one page: the idea, the trade-off, a number worth remembering (
 | [21 CDN & Edge Caching](21-cdn-edge-caching/) | Serve from an edge near the user; revalidate with ETags; normalize the cache key | Longer lifetimes cut origin load but need purging | 50,000 requests became 10,565 at the origin; a raw cache key dropped hits from 79% to 34% | "How does a CDN make a site faster?" |
 | [22 Inverted Index & Search](22-search-inverted-index/) | For each word, the sorted IDs of documents containing it; intersect lists, rank with BM25 | Fast reads, but every write updates many lists | "lonuwa shoes" checked 405 postings instead of 50,000 titles | "Design search for an online shop." |
 | [08 Bloom Filter](08-bloom-filter/) | k hashes set k bits; any 0 means "definitely not here" | Tiny memory, but false positives and no deletes | About 10 bits per key for 1% false positives | "How do you skip disk reads for missing keys?" |
+| [27 Database Indexes](27-database-indexes/) | Keep a sorted copy of a column: a B-tree edits pages in place, an LSM tree writes sorted files and merges them later | A B-tree reads predictably but suffers from random inserts; an LSM tree writes cheaply but needs Bloom filters and merging | One row in 4 pages instead of 1,000; random IDs made the B-tree write 33x as many pages as increasing IDs | "Why is this query slow?", "UUID or auto-increment?" |
 | [12 Database Sharding](12-database-sharding/) | Split rows across databases by range or by hash of a shard key | Range keeps scans cheap but creates hot shards; hash spreads load but scatters scans | Increasing IDs sent 100% of new writes to one range shard | "How would you shard this table?" |
 | [16 Geohashing](16-geohashing/) | Interleave latitude and longitude bits into a string; nearby means shared prefix | Simple and indexable, but cells have edges | Points 69 m apart can share no prefix: always search 9 cells | "Design nearby drivers" |
 
@@ -65,4 +66,4 @@ Every chapter on one page: the idea, the trade-off, a number worth remembering (
 - **Every cache needs an invalidation story** and a TTL as a safety net.
 - **Shard by how you query,** not by how you insert.
 - **Say what you'd do when a dependency fails,** for every dependency you draw.
-- **Estimate first.** The read/write ratio and data size usually decide the design.
+- **Estimate first.** The read/write ratio and data size usually decide the design. The figures to do it with are in [NUMBERS.md](NUMBERS.md).
