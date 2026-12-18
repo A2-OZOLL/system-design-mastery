@@ -26,6 +26,32 @@ class IndexTest(unittest.TestCase):
         self.assertEqual(index.postings["shoes"], [0, 1])
         self.assertEqual(index.postings["red"], [0, 2])
 
+    def test_ranked_search_and_typeahead_require_a_positive_integer_limit(self) -> None:
+        index = index_of("red shoe", "red hat", "red sock")
+        for query in (index.bm25, index.complete):
+            for top in (-1, 0, 2.5, True, "2"):
+                with self.subTest(query=query.__name__, top=top):
+                    with self.assertRaises(ValueError) as error:
+                        query("red", top=top)
+                    self.assertIn(repr(top), str(error.exception))
+            self.assertEqual(len(query("red", top=1)), 1)
+
+    def test_invalid_limit_is_rejected_even_without_matches(self) -> None:
+        index = InvertedIndex()
+        for query in (index.bm25, index.complete):
+            with self.subTest(query=query.__name__), self.assertRaises(ValueError):
+                query("", top=0)
+
+    def test_integer_like_limits_still_work(self) -> None:
+        class One:
+            def __index__(self) -> int:
+                return 1
+
+        index = index_of("red shoe", "red hat")
+        for query in (index.bm25, index.complete):
+            with self.subTest(query=query.__name__):
+                self.assertEqual(query("red", top=One()), query("red", top=1))
+
     def test_documents_must_arrive_in_order_and_once(self) -> None:
         index = index_of("a b", "c d")
         with self.assertRaises(ValueError):

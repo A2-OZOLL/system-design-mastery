@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import bisect
 import math
+import operator
 import re
 from collections import Counter
 
@@ -98,6 +99,7 @@ class InvertedIndex:
     def bm25(self, query: str, k1: float = 1.2, b: float = 0.75, top: int = 10) -> list[
             tuple[int, float]]:
         """Top documents for the query, scored with BM25 (any query word may match)."""
+        top = _result_limit(top)
         total = len(self.lengths)
         average = sum(self.lengths.values()) / total if total else 0
         scores: dict[int, float] = {}
@@ -115,6 +117,7 @@ class InvertedIndex:
 
     def complete(self, prefix: str, top: int = 5) -> list[tuple[str, int]]:
         """Words starting with `prefix`, most documents first. Binary search, not a scan."""
+        top = _result_limit(top)
         if self._vocabulary is None:
             self._vocabulary = sorted(self.postings)
         prefix = prefix.lower()  # the index holds tokenized (lowercase) words
@@ -124,3 +127,13 @@ class InvertedIndex:
         end = bisect.bisect_left(self._vocabulary, prefix + "\uffff")
         found = [(w, len(self.postings[w])) for w in self._vocabulary[start:end]]
         return sorted(found, key=lambda item: (-item[1], item[0]))[:top]
+
+
+def _result_limit(top: int) -> int:
+    try:
+        limit = operator.index(top)
+    except TypeError:
+        raise ValueError(f"top must be a positive integer, got {top!r}") from None
+    if isinstance(top, bool) or limit < 1:
+        raise ValueError(f"top must be a positive integer, got {top!r}")
+    return limit
