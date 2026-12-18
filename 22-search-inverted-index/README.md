@@ -30,12 +30,12 @@ Even when you find the matches, you have a second problem: there may be a thousa
 
 All in [search.py](search.py):
 
-- [`tokenize`](search.py#L34-L35): lowercase, split on anything that isn't a letter or digit, drop stop words.
-- [`InvertedIndex.add`](search.py#L47-L58): count each word once per document and append the ID to its postings list. IDs arrive in increasing order, so the lists stay sorted for free ([line 57](search.py#L57)).
-- [`search_all`](search.py#L60-L83): sort the lists by length and start from the shortest ([line 67](search.py#L67)), then merge-walk each next list, or switch to binary search when it is more than 8 times longer ([line 69](search.py#L69)).
-- [`_probe`](search.py#L85-L96): the binary-search intersection. It counts the steps a binary search takes, so the demo can report a fair "postings checked".
-- [`bm25`](search.py#L98-L114): idf on [line 107](search.py#L107), saturating and length-normalized tf on [line 112](search.py#L112).
-- [`complete`](search.py#L116-L126): two `bisect` calls find the block of words that start with the prefix.
+- [`tokenize`](search.py#L35-L36): lowercase, split on anything that isn't a letter or digit, drop stop words.
+- [`InvertedIndex.add`](search.py#L48-L59): count each word once per document and append the ID to its postings list. IDs arrive in increasing order, so the lists stay sorted for free ([line 58](search.py#L58)).
+- [`search_all`](search.py#L61-L84): sort the lists by length and start from the shortest ([line 68](search.py#L68)), then merge-walk each next list, or switch to binary search when it is more than 8 times longer ([line 70](search.py#L70)).
+- [`_probe`](search.py#L86-L97): the binary-search intersection. It counts the steps a binary search takes, so the demo can report a fair "postings checked".
+- [`bm25`](search.py#L99-L116): idf on [line 109](search.py#L109), saturating and length-normalized tf on [line 114](search.py#L114).
+- [`complete`](search.py#L118-L129): two `bisect` calls find the block of words that start with the prefix.
 
 ## Run it
 
