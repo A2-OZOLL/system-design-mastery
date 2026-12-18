@@ -79,6 +79,22 @@ class SpreadTest(unittest.TestCase):
         for node_id in range(5):
             self.assertNotIn(node_id, cluster._random_peers(node_id))
 
+    def test_knows_empty_value_ignores_nodes_missing_key(self) -> None:
+        cluster = Cluster(10, random.Random(1), heartbeats=False)
+        cluster.nodes[0].view["hb:0"] = (1, "")
+        self.assertEqual(cluster.knows("hb:0", ""), 1)
+        rounds = cluster.rounds_until_all_know("hb:0", "")
+        self.assertIsNotNone(rounds)
+        self.assertGreater(rounds, 0)
+        self.assertEqual(cluster.knows("hb:0", ""), 10)
+
+    def test_knows_respects_liveness_and_missing_non_empty_values(self) -> None:
+        cluster = Cluster(4, random.Random(1), heartbeats=False)
+        cluster.nodes[0].view["hb:0"] = (1, "")
+        cluster.nodes[0].alive = False
+        self.assertEqual(cluster.knows("hb:0", ""), 0)
+        self.assertEqual(cluster.knows("hb:0", "alive"), 0)
+
 
 class FailureDetectionTest(unittest.TestCase):
     def test_a_crashed_node_becomes_suspected_by_everyone(self) -> None:

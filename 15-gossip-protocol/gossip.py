@@ -99,7 +99,7 @@ class Cluster:
 
     def knows(self, key: str, value: str) -> int:
         """How many live nodes hold `key` = `value`."""
-        return sum(1 for n in self.nodes if n.alive and n.view.get(key, (0, ""))[1] == value)
+        return sum(1 for n in self.nodes if n.alive and key in n.view and n.view[key][1] == value)
 
     def rounds_until_all_know(self, key: str, value: str, limit: int = 100) -> int | None:
         target = sum(1 for n in self.nodes if n.alive)
