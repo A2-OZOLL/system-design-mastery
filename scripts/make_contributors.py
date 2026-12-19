@@ -60,6 +60,7 @@ CONTRIBUTORS = [
     ("santhosh210719", 198069783, "Santhosh R"),
     ("lumpenop", 68418005, "LUMPEN"),
     ("Claniel", 63687337, "Claniel"),
+    ("VamikaSinghal", 61896668, "Vamika Singhal"),
 ]
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "contributors"
