@@ -67,6 +67,18 @@ class TokenBucketTest(unittest.TestCase):
             rejected += not bucket.allow()
         self.assertEqual(rejected, 0)
 
+    def test_waiting_retry_after_is_enough_after_months_of_uptime(self) -> None:
+        # Floats are coarser at large values, so a clock that has run for long rounds more.
+        rng = random.Random(42)
+        rejected = 0
+        for _ in range(20_000):
+            clock = FakeClock(rng.uniform(0, 1e7))  # up to about 115 days
+            bucket = TokenBucket(capacity=1, refill_rate=rng.uniform(0.1, 1000), clock=clock)
+            bucket.allow()
+            clock.advance(bucket.retry_after())
+            rejected += not bucket.allow()
+        self.assertEqual(rejected, 0)
+
     def test_the_rounding_tolerance_never_adds_up_to_extra_requests(self) -> None:
         # Retry exactly when told, many times: allowed stays within capacity + rate x time + 1.
         rng = random.Random(7)

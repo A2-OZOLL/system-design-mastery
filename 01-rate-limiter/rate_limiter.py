@@ -22,8 +22,9 @@ from typing import Callable
 
 Clock = Callable[[], float]
 
-# How far under one token still counts as one token. See TokenBucket.allow for why.
-_TOKEN_TOLERANCE = 1e-9
+# How far under one token still counts as one. The rounding error grows with the clock's value and
+# the rate: 1e-9 is too small after days of uptime, 1e-6 holds for months at 1,000 tokens a second.
+_TOKEN_TOLERANCE = 1e-6
 
 
 class TokenBucket:
@@ -60,7 +61,7 @@ class TokenBucket:
         self._refill()
         # Float rounding can leave a client that waited exactly `retry_after()` a hair under one
         # token (e.g. 0.999999999999996), so accept that as a whole token. max(0, ...) keeps the
-        # balance from going negative; each accepted request forgives at most 1e-9 of a token.
+        # balance from going negative; each accepted request forgives at most 1e-6 of a token.
         if self._tokens >= 1 - _TOKEN_TOLERANCE:
             self._tokens = max(0.0, self._tokens - 1)
             return True
