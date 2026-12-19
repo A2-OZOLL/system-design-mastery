@@ -63,6 +63,8 @@ class WindowedCount:
         # arithmetic on the written decimals: in floats 0.3 % 0.1 is 0.0999..., which put an
         # event at 0.3 in the window starting at 0.2.
         self._exact_size = None if float(size).is_integer() else Fraction(str(size))
+        # With only whole numbers, every window end is whole, so plain floats compare correctly.
+        self._whole = all(float(n).is_integer() for n in (size, max_delay, allowed_lateness))
         self.max_delay = max_delay
         self.allowed_lateness = allowed_lateness
         self.use_event_time = use_event_time
@@ -73,7 +75,8 @@ class WindowedCount:
         self.peak_windows = 0  # most windows held in memory at once
 
     def process(self, event: Event) -> list[Result]:
-        if self.max_ahead is not None and event.event_time > event.arrival_time + self.max_ahead:
+        if (self.use_event_time and self.max_ahead is not None
+                and event.event_time > event.arrival_time + self.max_ahead):
             self.rejected += 1  # a bad device clock must not advance the watermark
             return []
         now = event.arrival_time
@@ -92,7 +95,7 @@ class WindowedCount:
             if start in self.fired:  # late but allowed: publish the corrected total now
                 results.append(Result(start, self.totals[start], now, update=True))
         # The watermark trails the newest event time by max_delay, and never goes backwards.
-        if not self.max_delay or (float(time).is_integer() and float(self.max_delay).is_integer()):
+        if self._whole or not self.max_delay:
             candidate = time - self.max_delay
         else:
             # Use the same decimal arithmetic as window ends so 0.3 - 0.1 reaches 0.2.

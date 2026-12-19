@@ -88,6 +88,11 @@ class Watermarks(unittest.TestCase):
         with self.assertRaises(ValueError):
             WindowedCount(60, max_ahead=float("nan"))
 
+    def test_processing_time_ignores_the_device_clock_limit(self) -> None:
+        counter = WindowedCount(60, use_event_time=False, max_ahead=5)
+        feed(counter, at(4_000_000_000, 25))
+        self.assertEqual((counter.rejected, counter.totals), (0, {0: 1}))
+
     def test_watermark_never_goes_backwards(self) -> None:
         counter = WindowedCount(60, max_delay=5)
         feed(counter, at(100), at(20, arrival_time=101))

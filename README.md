@@ -10,7 +10,7 @@
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
 - **Built for interviews.** 224 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 112-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
-- **Tested.** 550 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
+- **Tested.** 584 unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 > Preparing for an interview, now or one day? Star the repo so it's one click away the week before yours. It also helps the next person preparing find it.
 
@@ -212,6 +212,14 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
   <a href="https://github.com/VamikaSinghal"><img src="assets/contributors/VamikaSinghal.svg" width="136" alt="Vamika Singhal"></a>
   <a href="https://github.com/lschiaffino"><img src="assets/contributors/lschiaffino.svg" width="136" alt="Lautaro Schiaffino"></a>
   <a href="https://github.com/Terru03"><img src="assets/contributors/Terru03.svg" width="136" alt="Terru03"></a>
+  <a href="https://github.com/kiqicc"><img src="assets/contributors/kiqicc.svg" width="136" alt="kkki"></a>
+  <a href="https://github.com/y-67-l"><img src="assets/contributors/y-67-l.svg" width="136" alt="y-67-l"></a>
+  <a href="https://github.com/kaanuunl"><img src="assets/contributors/kaanuunl.svg" width="136" alt="Kaan"></a>
+  <a href="https://github.com/shivam-mishra-music"><img src="assets/contributors/shivam-mishra-music.svg" width="136" alt="Shivam Mishra"></a>
+  <a href="https://github.com/yyh9527J"><img src="assets/contributors/yyh9527J.svg" width="136" alt="yanh"></a>
+  <a href="https://github.com/KemalG-u"><img src="assets/contributors/KemalG-u.svg" width="136" alt="Kemal"></a>
+  <a href="https://github.com/rajvveer"><img src="assets/contributors/rajvveer.svg" width="136" alt="Rajveer Shekhawat"></a>
+  <a href="https://github.com/manishtiwari2"><img src="assets/contributors/manishtiwari2.svg" width="136" alt="Manish Tiwari"></a>
 </p>
 
 If this repo helped a concept click, a star helps the next learner find it.

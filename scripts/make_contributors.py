@@ -63,6 +63,14 @@ CONTRIBUTORS = [
     ("VamikaSinghal", 61896668, "Vamika Singhal"),
     ("lschiaffino", 8329443, "Lautaro Schiaffino"),
     ("Terru03", 40764258, "Terru03"),
+    ("kiqicc", 104434068, "kkki"),
+    ("y-67-l", 328404377, "y-67-l"),
+    ("kaanuunl", 316633996, "Kaan"),
+    ("shivam-mishra-music", 187951389, "Shivam Mishra"),
+    ("yyh9527J", 204536829, "yanh"),
+    ("KemalG-u", 176588062, "Kemal"),
+    ("rajvveer", 121601167, "Rajveer Shekhawat"),
+    ("manishtiwari2", 181321074, "Manish Tiwari"),
 ]
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "contributors"

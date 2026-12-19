@@ -26,7 +26,7 @@ from functools import lru_cache
 from typing import Callable
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-# Every utm_* name Google documents, plus the click IDs other ad networks add. Listed one
+# Every utm_* name Google documents, plus the click IDs Facebook and Google Ads add. Listed one
 # by one: a startswith("utm_") test would also drop a page's own utm_region-style parameter.
 TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",

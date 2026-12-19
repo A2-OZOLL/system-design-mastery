@@ -28,7 +28,7 @@ Nothing here is re-implemented. Each part is imported, unchanged, from the chapt
 
 ## The code
 
-All in [url_service.py](url_service.py), 169 lines:
+All in [url_service.py](url_service.py), 168 lines:
 
 - [Lines 29 to 35](url_service.py#L29-L35) put the four chapter folders on the import path and import them. If one chapter fixes a bug, this design gets the fix too.
 - [`CacheCluster`](url_service.py#L46-L83): one LRU cache per server, and a `routing` setting (`"ring"` or `"modulo"`) so the demo can compare the two routers on identical traffic.

@@ -39,7 +39,15 @@ def _normalize(text: str) -> str:
 
 
 def tokenize(text: str) -> list[str]:
-    return [word for word in re.findall(r"[^\W_]+", _normalize(text)) if word not in STOP_WORDS]
+    # Hindi, Arabic and Thai write some vowels as combining marks, which `\W` counts as
+    # punctuation. Keep them, or "हिन्दी" falls apart into single letters.
+    spaced = re.sub(r"[\W_]", lambda match: match[0] if _is_mark(match[0]) else " ",
+                    _normalize(text))
+    return [word for word in re.findall(r"[^\W_]\S*", spaced) if word not in STOP_WORDS]
+
+
+def _is_mark(character: str) -> bool:
+    return unicodedata.category(character).startswith("M")
 
 
 class InvertedIndex:

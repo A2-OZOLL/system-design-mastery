@@ -23,6 +23,11 @@ class TokenizeTest(unittest.TestCase):
         self.assertEqual({w for w, _ in index.complete("東")}, {"東京", "東京駅"})
         self.assertEqual(len(index.complete("𐐨")), 1)
 
+    def test_combining_marks_stay_inside_their_word(self) -> None:
+        self.assertEqual(tokenize("हिन्दी भाषा"), ["हिन्दी", "भाषा"])
+        self.assertEqual(tokenize("كِتَاب, ที่"), ["كِتَاب", "ที่"])
+        self.assertEqual(tokenize("I \u2764\ufe0f shoes"), ["i", "shoes"])  # an emoji's mark
+
     def test_lowercases_splits_and_drops_stop_words(self) -> None:
         self.assertEqual(tokenize("The Red-Shoes, for RUNNING!"), ["red", "shoes", "running"])
 

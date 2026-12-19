@@ -28,7 +28,7 @@ The provider simulation, the worker and reconciliation are this design's own cod
 
 ## The code
 
-All in [payment_service.py](payment_service.py), 184 lines:
+All in [payment_service.py](payment_service.py), 207 lines:
 
 - [Lines 29 to 36](payment_service.py#L29-L36) put the three chapter folders on the import path and import them. If a chapter fixes a bug, this design gets the fix too.
 - [`CardProvider.charge`](payment_service.py#L62-L75): the simulated provider. A lost request charges nothing, a lost reply charges the card and then says nothing, and the caller can't tell them apart. A repeated key returns the original charge instead of making a new one.

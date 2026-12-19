@@ -51,7 +51,7 @@ class Cluster:
             raise ValueError(f"size must be >= 1, got {size}")
         if (not all(math.isfinite(t) for t in (*timeout_ms, heartbeat_ms))
             or not 0 < heartbeat_ms < timeout_ms[0] <= timeout_ms[1]):
-            raise ValueError("need 0 < timeout_min <= timeout_max and heartbeat < timeout_min")
+            raise ValueError("need finite times with 0 < heartbeat < timeout_min <= timeout_max")
         self.nodes = [Node(i) for i in range(size)]
         self.now = 0.0
         self._rng = rng
