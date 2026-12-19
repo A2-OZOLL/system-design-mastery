@@ -37,6 +37,7 @@ Set `max_ahead` in seconds to reject device timestamps too far ahead of arrival 
 
 ```bash
 python demo.py
+python demo.py --seed 7    # a different random run
 python -m unittest
 ```
 
