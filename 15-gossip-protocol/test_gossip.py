@@ -69,6 +69,22 @@ class SpreadTest(unittest.TestCase):
         cluster.set(0, "k", "v")
         self.assertIsNotNone(cluster.rounds_until_all_know("k", "v", limit=60))
 
+    def test_a_lost_request_gets_no_reply(self) -> None:
+        # Regression for #199: the peer answered a request it never received.
+        class LoseFirst(random.Random):
+            draws = [0.0, 0.9]  # the request is lost; a reply, if one were sent, would arrive
+
+            def random(self) -> float:
+                return self.draws.pop(0)
+
+        cluster = Cluster(2, LoseFirst(), loss=0.5, heartbeats=False)
+        cluster.set(0, "a", "1")
+        cluster.set(1, "b", "2")
+        first, second = cluster.nodes
+        cluster._exchange(first, second, {n.id: dict(n.view) for n in cluster.nodes})
+        self.assertEqual((first.view, second.view), ({"a": (1, "1")}, {"b": (1, "2")}))
+        self.assertEqual(cluster.messages, 1)
+
     def test_each_node_sends_two_messages_per_round(self) -> None:
         cluster = Cluster(100, random.Random(4), heartbeats=False)
         cluster.tick()
